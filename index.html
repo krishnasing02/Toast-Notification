@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast Notification</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/c4254e24a8.js" 
+    crossorigin="anonymous"></script>
+
+    <!-- Website to get Font: https://fontawesome.com/icons/circle-exclamation?f=classic&s=solid-->
+     
+</head>
+<body>
+    <div class="buttons">
+        <button onclick="showToast(successMsg)">Success</button>
+        <button onclick="showToast(errorMsg)">Error</button>
+        <button onclick="showToast(invalidMsg)">Invalid</button>
+    </div>
+
+    <div id="toastBox"></div>
+
+
+<script>
+    let toastBox = document.getElementById('toastBox');
+
+    let successMsg = `<i class="fa-solid fa-circle-check" style="color:green"></i> Successfully submitted`;
+    let errorMsg = `<i class="fa-solid fa-circle-xmark" style="color:red">Please fix the error!</i> `;
+    let invalidMsg = `<i class="fa-solid fa-circle-exclamation" style="color:orange">Invalid input, check again</i> `;
+    
+    function showToast(msg){
+        let toast = document.createElement('div');
+        toast.classList.add('toast');
+
+        toast.innerHTML = msg ;
+        toastBox.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        },5000)
+    
+    }
+</script>
+
+    
+</body>
+</html>
